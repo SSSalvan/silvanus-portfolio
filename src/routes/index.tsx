@@ -349,20 +349,38 @@ function Work() {
         </div>
 
         {featured.length > 0 && (
-          <div className="mb-24 grid gap-6 md:grid-cols-2">
+          <div className="mb-24 grid gap-8 md:grid-cols-2">
             {featured.map((p, i) => (
-              <article key={p.title} className={`reveal plate project-feature flex min-h-[26rem] flex-col justify-between overflow-hidden p-7 md:p-10 ${i === 0 ? "md:col-span-2 md:min-h-[32rem]" : ""}`} style={{ "--d": `${(i % 2) * 120}ms` } as CSSProperties}>
-                {showProjectMedia && projectMedia[p.title] && <img className="project-image" src={projectMedia[p.title].image} alt={`${p.title} project capture`} loading={i === 0 ? "eager" : "lazy"} />}
-                <div className="flex items-start justify-between">
-                  <span className="label text-jade">{num(p.title)} · {p.kicker}</span>
-                </div>
-                <div className="relative max-w-2xl">
-                  <h3 className={`display mb-5 ${i === 0 ? "text-[clamp(3rem,7vw,6.5rem)]" : "text-[clamp(2.4rem,4vw,3.8rem)]"}`}>{p.title}</h3>
-                  <p className="mb-6 max-w-xl leading-relaxed text-muted-foreground">{p.desc}</p>
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <ul className="flex flex-wrap gap-2">{p.tags.map((t) => <li key={t} className="label border border-border px-2.5 py-1.5 text-[0.6rem] text-muted-foreground">{t}</li>)}</ul>
-                    <ProjectLink p={p} />
-                    {showProjectMedia && projectMedia[p.title]?.film && <a className="label link-ink whitespace-nowrap text-jade" href={projectMedia[p.title].film} target="_blank" rel="noreferrer">Launch film ↗</a>}
+              <article
+                key={p.title}
+                className={`reveal plate project-card group overflow-hidden ${i === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr]" : "flex flex-col"}`}
+                style={{ "--d": `${(i % 2) * 120}ms` } as CSSProperties}
+              >
+                {showProjectMedia && projectMedia[p.title] && (
+                  <div className={`project-media ${i === 0 ? "h-full min-h-[18rem] md:min-h-[24rem]" : "aspect-[16/9]"}`}>
+                    <img
+                      className="project-thumb"
+                      src={projectMedia[p.title].image}
+                      alt={`${p.title} project capture`}
+                      loading={i === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col justify-between p-6 md:p-8">
+                  <div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <span className="label text-jade">{num(p.title)} · {p.kicker}</span>
+                      <span className="seal h-6 w-6 text-[0.65rem]" aria-hidden="true">{glyphFor(p.cat)}</span>
+                    </div>
+                    <h3 className={`display mb-3 ${i === 0 ? "text-[clamp(2.2rem,4vw,3.8rem)]" : "text-[clamp(1.75rem,2.6vw,2.4rem)]"}`}>{p.title}</h3>
+                    <p className="mb-6 text-sm leading-relaxed text-muted-foreground md:text-base">{p.desc}</p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border/60 pt-4">
+                    <ul className="flex flex-wrap gap-2">{p.tags.map((t) => <li key={t} className="label border border-border px-2.5 py-1 text-[0.6rem] text-muted-foreground">{t}</li>)}</ul>
+                    <div className="ml-auto flex items-center gap-4">
+                      <ProjectLink p={p} />
+                      {showProjectMedia && projectMedia[p.title]?.film && <a className="label link-ink whitespace-nowrap text-jade" href={projectMedia[p.title].film} target="_blank" rel="noreferrer">Watch demo ↗</a>}
+                    </div>
                   </div>
                 </div>
               </article>
