@@ -8,6 +8,7 @@ import {
   contact,
   experience,
   filterProjects,
+  glyphFor,
   projects,
   projectMedia,
   publications,
