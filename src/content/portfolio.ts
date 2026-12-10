@@ -117,6 +117,7 @@ export const reel = {
 export const contact = {
   email: "silvanusalvan41@gmail.com",
   github: "https://github.com/SSSalvan",
+  linkedin: "https://www.linkedin.com/in/silvanus-alvan-03158a234/",
   resume: asset("/resume.pdf"),
 };
 

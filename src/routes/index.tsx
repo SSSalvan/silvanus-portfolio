@@ -529,6 +529,7 @@ function Contact() {
             <a href={`mailto:${contact.email}`} className="btn-ink">Start a conversation ↗</a>
             <a href={`mailto:${contact.email}`} className="link-ink text-foreground">{contact.email}</a>
             <a href={contact.github} target="_blank" rel="noreferrer" className="label link-ink text-muted-foreground hover:text-foreground">GitHub / SSSalvan ↗</a>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" className="label link-ink text-muted-foreground hover:text-foreground">LinkedIn / Silvanus Alvan ↗</a>
           </div>
         </div>
       </div>
